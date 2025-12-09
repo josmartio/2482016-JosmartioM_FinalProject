@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator - Website Pribadi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md fixed w-full top-0 left-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold">Josmartio Malau</h1>
+            <ul class="flex gap-6 font-medium">
+                <li><a href="index.html" class="hover:text-blue-600">Beranda</a></li>
+                <li><a href="about.html" class="hover:text-blue-600">Tentang</a></li>
+                <li><a href="Gallery.html" class="hover:text-blue-600">Galeri</a></li>
+                <li><a href="calculator.html" class="hover:text-blue-600">Kalkulator</a></li>
+                <li><a href="register.html" class="hover:text-blue-600">Daftar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CALCULATOR SECTION -->
+    <main class="pt-28 flex justify-center items-center min-h-screen">
+        <div class="w-full max-w-sm bg-white p-6 rounded-xl shadow-lg">
+            <input id="display" class="w-full h-16 mb-6 px-4 text-right text-2xl border rounded-lg" type="text" readonly value="0">
+            <div id="tombol2" class="grid grid-cols-4 gap-4">
+                <button data-val="7" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">7</button>
+                <button data-val="8" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">8</button>
+                <button data-val="9" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">9</button>
+                <button data-val="/" class="h-16 bg-blue-500 text-white rounded-lg hover:bg-blue-600">/</button>
+
+                <button data-val="4" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">4</button>
+                <button data-val="5" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">5</button>
+                <button data-val="6" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">6</button>
+                <button data-val="*" class="h-16 bg-blue-500 text-white rounded-lg hover:bg-blue-600">*</button>
+
+                <button data-val="1" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">1</button>
+                <button data-val="2" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">2</button>
+                <button data-val="3" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">3</button>
+                <button data-val="-" class="h-16 bg-blue-500 text-white rounded-lg hover:bg-blue-600">-</button>
+
+                <button data-val="0" class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">0</button>
+                <button data-val="." class="h-16 bg-gray-200 rounded-lg hover:bg-gray-300">.</button>
+                <button id="clear" data-action="clear" class="h-16 bg-red-500 text-white rounded-lg hover:bg-red-600">C</button>
+                <button data-val="+" class="h-16 bg-blue-500 text-white rounded-lg hover:bg-blue-600">+</button>
+
+                <button id="equal" data-action="equal" class="col-span-4 h-16 bg-green-500 text-white rounded-lg hover:bg-green-600">=</button>
+            </div>
+            <p class="text-center mt-4 text-sm text-gray-500">Aplikasi kalkulator Josmartio 2482016</p>
+        </div>
+    </main>
+
+    <script>
+        const screen = document.getElementById("display");
+        const keys = document.getElementById("tombol2");
+        const clearBtn = document.getElementById("clear");
+        const equalBtn = document.getElementById("equal");
+
+        function appendToScreen(char){
+            if(screen.value === '0' && /[0-9]/.test(char)){
+                screen.value = char;
+            } else {
+                screen.value += char;
+            }
+        }
+
+        keys.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+
+            const action = btn.dataset.action;
+            const value = btn.dataset.val;
+
+            if(action === 'clear'){
+                screen.value = '0';
+                return;
+            }
+
+            if(action === 'equal'){
+                try {
+                    screen.value = String(eval(screen.value));
+                } catch {
+                    screen.value = 'Error';
+                }
+                return;
+            }
+
+            appendToScreen(value);
+        });
+    </script>
+</body>
+</html>
